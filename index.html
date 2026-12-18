@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263f34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>JYLL Scanner</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./vendor/zxing.min.js"></script>
+<script defer src="./scanner.js"></script>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">JYLL<span>Scanner</span></div><button id="install" class="small" hidden>Installer</button><div id="offline" class="connection">Chargement…</div></header>
+<section class="view" aria-label="Scanner caméra">
+<video id="video" muted playsinline></video>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+<div id="cameraIntro" class="camera-intro"><div class="scan-icon" aria-hidden="true">▥</div><h1>Prêt à scanner</h1><p>Visez le code-barres Amazon ou GS1.</p><button id="start" disabled>Activer la caméra</button></div>
+<div id="cameraStatus" class="camera-status" role="status">Caméra arrêtée</div>
+</section>
+<div class="camera-controls"><button id="stop" disabled>Arrêter</button><button id="torch" disabled>Lampe</button><button id="next" disabled>Scanner à nouveau</button></div>
+<section id="result" class="result idle" aria-live="polite" aria-atomic="true">
+<div id="resultStatus" class="result-status">En attente d'un code</div>
+<h2 id="model">—</h2>
+<p id="collection" class="collection"></p>
+<dl id="details" hidden><div><dt>SKU</dt><dd id="sku"></dd></div><div><dt>FNSKU</dt><dd id="fnsku"></dd></div><div><dt>EAN</dt><dd id="ean"></dd></div><div><dt>ASIN</dt><dd id="asin"></dd></div></dl>
+<p id="scanCode" class="scan-code"></p>
+</section>
+<form id="manual" class="manual"><label for="code">Saisie manuelle</label><div><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FNSKU ou EAN"><button type="submit">Identifier</button></div></form>
+<section class="settings" aria-label="Préférences"><label><input id="sound" type="checkbox" checked> Bip</label><label><input id="vibrate" type="checkbox" checked> Vibration</label><label><input id="voice" type="checkbox"> Voix</label></section>
+<details class="catalog"><summary><span>Catalogue JYLL</span><span id="catalogCount">—</span></summary><input id="search" type="search" placeholder="Rechercher un modèle ou un code" aria-label="Rechercher dans le catalogue"><ul id="list"></ul></details>
+<details class="help"><summary>Installation et aide</summary><p>Sur Android, utilisez le menu de Chrome puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone, ouvrez dans Safari, touchez Partager puis « Sur l'écran d'accueil ».</p><p>Retirez le code du cadre avant de scanner un autre pack identique, ou appuyez sur « Scanner à nouveau ». Le scan reste local sur votre appareil.</p><p>La caméra exige HTTPS (ou localhost). La vibration et la lecture vocale dépendent du téléphone.</p></details>
+<footer>JYLL · 1 unité = 1 pack de 4 tubes</footer>
+</main>
+</body></html>
